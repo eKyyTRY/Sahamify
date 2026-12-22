@@ -1,0 +1,1 @@
+"""Entrypoint job worker."""

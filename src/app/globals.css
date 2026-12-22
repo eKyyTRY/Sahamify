@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0d1117;
+  --page: #090c11;
+  --card: #141a22;
+  --soft: #1c2430;
+  --fg: #eae7df;
+  --muted: #a2abb9;
+  --faint: #7c8695;
+  --line: #2a3342;
+  --accent: #8ea2ff;
+  --accent-fg: #0b1020;
+  --accent-soft: #1b2545;
+  --up: #ff6b5e;
+  --down: #35c98b;
+  --warn: #f0a33a;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f1e8;
+  --page: #ece7da;
+  --card: #fffdf6;
+  --soft: #e6e0d1;
+  --fg: #171b22;
+  --muted: #555c6a;
+  --faint: #676e7c;
+  --line: #d6cfbf;
+  --accent: #2743c7;
+  --accent-fg: #ffffff;
+  --accent-soft: #dfe5ff;
+  --up: #c0362c;
+  --down: #0d7a4f;
+  --warn: #a35a00;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-warn: var(--warn);
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
